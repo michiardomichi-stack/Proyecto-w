@@ -1,13 +1,644 @@
-<!DOCTYPE html>
 
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
-  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
-  <title>Hello, World!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un día especial para ti 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rosa: #d66b91;
+    --rosa-claro: #fce4ec;
+    --dorado: #c7a45b;
+    --oscuro: #543444;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff7fa;
+    color: var(--oscuro);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.portada {
+    min-height: 100vh;
+    background:
+    linear-gradient(#5b263d88, #5b263d99),
+    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600')
+    center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    color: white;
+    position: relative;
+}
+
+.portada-contenido {
+    max-width: 750px;
+    animation: aparecer 2s ease;
+}
+
+.etiqueta {
+    letter-spacing: 5px;
+    font-size: 12px;
+    color: #ffe6b0;
+    margin-bottom: 20px;
+}
+
+.portada h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 100px);
+    font-weight: normal;
+    color: #fff0f5;
+    text-shadow: 0 5px 20px #0005;
+}
+
+.portada p {
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin: 20px 0 35px;
+}
+
+.boton {
+    padding: 14px 35px;
+    border: 1px solid #fff0d0;
+    border-radius: 40px;
+    color: white;
+    background: #d66b91;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .4s;
+}
+
+.boton:hover {
+    background: #b84c76;
+    transform: translateY(-4px);
+}
+
+.seccion {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.subtitulo {
+    color: var(--dorado);
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.titulo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: var(--rosa);
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.separador {
+    color: var(--dorado);
+    margin: 20px;
+    font-size: 25px;
+}
+
+/* CARTA */
+
+.zona-carta {
+    background: linear-gradient(135deg, #fff1f5, #fffaf0);
+    min-height: 750px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.sobre {
+    width: 320px;
+    height: 210px;
+    background: #e9a2ba;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px #8f526333;
+    margin-top: 70px;
+}
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 125px solid #d77b9d;
+    transform-origin: top;
+    transition: 1s;
+    z-index: 5;
+}
+
+.sobre.abierto::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.sobre::after {
+    content: "♥";
+    position: absolute;
+    top: 85px;
+    left: 140px;
+    font-size: 35px;
+    color: white;
+    z-index: 6;
+}
+
+.carta {
+    position: absolute;
+    width: 290px;
+    min-height: 390px;
+    background: #fffdf9;
+    padding: 30px 24px;
+    left: 15px;
+    bottom: 5px;
+    border-radius: 8px;
+    box-shadow: 0 5px 25px #0002;
+    opacity: 0;
+    visibility: hidden;
+    transition: 1.2s;
+    z-index: 2;
+}
+
+.sobre.abierto .carta {
+    transform: translateY(-320px);
+    opacity: 1;
+    visibility: visible;
+    z-index: 4;
+}
+
+.carta h2 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--rosa);
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.carta p {
+    font-size: 12px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.firma {
+    font-family: 'Great Vibes', cursive;
+    font-size: 27px;
+    color: var(--rosa);
+    margin-top: 25px;
+}
+
+/* MENSAJE */
+
+.mensaje {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    background: white;
+    border: 1px solid #f5d8e1;
+    box-shadow: 0 10px 35px #d69aaf22;
+    border-radius: 15px;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.mensaje strong {
+    color: var(--rosa);
+}
+
+/* GALERÍA */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 15px;
+}
+
+.foto {
+    width: 100%;
+    height: 280px;
+    padding: 7px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px #0002;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.foto:hover {
+    transform: translateY(-7px) rotate(1deg);
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 9px;
+}
+
+@media(max-width: 400px) {
+    .galeria {
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .foto {
+        height: 230px;
+    }
+}
+.foto:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 50%;
+    justify-self: center;
+}
+/* FRASE */
+
+.frase {
+    background: linear-gradient(135deg, #b85c80, #753d61);
+    color: white;
+    padding: 100px 25px;
+}
+
+.frase p {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(35px, 7vw, 65px);
+    max-width: 800px;
+    margin: auto;
+}
+
+/* BOTONES */
+
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.boton-rosa {
+    background: var(--rosa);
+    border: none;
+    color: white;
+    border-radius: 30px;
+    padding: 13px 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.boton-rosa:hover {
+    background: #a83e6a;
+    transform: scale(1.05);
+}
+
+footer {
+    background: #432b3a;
+    color: #f7dce6;
+    padding: 40px;
+    text-align: center;
+    font-size: 12px;
+}
+
+footer span {
+    color: #eaa2bc;
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.particula {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    z-index: 100;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.oculto {
+    display: none;
+}
+
+@media(max-width: 500px) {
+    .sobre {
+        width: 290px;
+    }
+
+    .sobre::before {
+        border-left-width: 145px;
+        border-right-width: 145px;
+    }
+
+    .carta {
+        width: 260px;
+        left: 15px;
+    }
+
+    .sobre.abierto .carta {
+        transform: translateY(-330px);
+    }
+
+    .mensaje {
+        padding: 25px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <h1>
-    Hello, World!
-  </h1>
+
+<!-- PORTADA -->
+
+<section class="portada" id="inicio">
+    <div class="portada-contenido">
+
+        <div class="etiqueta">
+            ✦ UN DÍA MUY ESPECIAL ✦
+        </div>
+
+        <h1>¡Feliz Cumpleaños!</h1>
+
+        <p>Hoy el mundo celebra que existes. 💗</p>
+
+        <button class="boton" onclick="irCarta()">
+            DESCUBRE TU SORPRESA ✨
+        </button>
+
+    </div>
+</section>
+
+<!-- SOBRE Y CARTA -->
+
+<section class="seccion zona-carta" id="carta">
+
+    <div class="subtitulo">UNA PEQUEÑA SORPRESA</div>
+
+    <h2 class="titulo">Una carta para ti</h2>
+
+    <p>Hay algo especial esperando por ti...</p>
+
+    <div class="sobre" id="sobre" onclick="abrirCarta()">
+
+        <div class="carta">
+
+            <h2>Querida persona especial 💗</h2>
+
+            <p>
+                Hoy quiero desearte un cumpleaños maravilloso.
+                Que la vida te regale miles de razones para sonreír,
+                que cada sueño que guardas en tu corazón se convierta
+                poco a poco en realidad.
+                <br><br>
+                Nunca olvides lo mucho que vales y lo especial que
+                eres. Mereces momentos hermosos, personas sinceras
+                y recuerdos que te hagan feliz.
+                <br><br>
+                Disfruta muchísimo tu día. ¡Feliz cumpleaños!
+            </p>
+
+            <div class="firma">Con mucho cariño ♥</div>
+
+        </div>
+
+    </div>
+
+    <p style="margin-top:35px;color:#b45b7e">
+        Toca el sobre para abrir tu carta 💌
+    </p>
+
+</section>
+
+<!-- MENSAJE ESPECIAL -->
+
+<section class="seccion">
+
+    <div class="subtitulo">PALABRAS DEL CORAZÓN</div>
+
+    <h2 class="titulo">Un deseo para ti</h2>
+
+    <div class="mensaje">
+
+        En este día tan bonito quiero recordarte que cada año
+        es una nueva oportunidad para vivir experiencias,
+        aprender cosas nuevas y cumplir tus sueños.
+
+        <br><br>
+
+        Espero que nunca pierdas esa luz que te hace especial,
+        que siempre encuentres motivos para seguir adelante
+        y que la felicidad te acompañe en cada paso.
+
+        <br><br>
+
+        Que lleguen nuevas aventuras, muchas sonrisas,
+        grandes oportunidades y personas que hagan tu vida
+        todavía más bonita.
+
+        <br><br>
+
+        <strong>¡Que todos tus deseos se hagan realidad!</strong>
+
+        <div class="separador">✦ ♥ ✦</div>
+
+    </div>
+
+</section>
+
+<!-- GALERÍA -->
+
+<section class="seccion" style="background:#fff0f5">
+
+    <div class="subtitulo">MOMENTOS INOLVIDABLES</div>
+
+    <h2 class="titulo">Nuestros recuerdos</h2>
+
+    <p>Porque los momentos especiales merecen ser recordados.</p>
+
+    <div class="galeria">
+
+        <div class="foto">
+            <img src="imagen2.jpg"
+            alt="Recuerdos especiales">
+        </div>
+
+        <div class="foto">
+            <img src="imagen1.jpg"
+            alt="Celebración">
+        </div>
+
+        <div class="foto">
+            <img src="imagen3.jpg"
+            alt="Fiesta de cumpleaños">
+        </div>
+
+    </div>
+
+    
+
+</section>
+
+<!-- FRASE FINAL -->
+
+<section class="seccion frase">
+
+    <div class="subtitulo" style="color:#ffe5ad">
+        PARA RECORDAR SIEMPRE
+    </div>
+
+    <p>
+        "Que la vida te sorprenda con cosas tan bonitas
+        como las que merece tu corazón."
+    </p>
+
+    <div class="separador">✦ ♡ ✦</div>
+
+    <h2 style="font-family:'Great Vibes';font-size:40px">
+        ¡Disfruta tu día!
+    </h2>
+
+    <div class="botones">
+
+        <button class="boton-rosa" onclick="celebrar()">
+            🎉 Lanzar confeti
+        </button>
+
+        <button class="boton-rosa" onclick="irInicio()">
+            ↑ Volver al inicio
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <span>Hecho con cariño ♥</span>
+
+    <p>Un pequeño detalle para hacer tu día más especial.</p>
+
+    <p style="margin-top:15px">| Feliz Cumpleaños Wilma</p>
+
+</footer>
+
+<script>
+
+// DESPLAZAMIENTO
+
+function irCarta() {
+    document.getElementById("carta")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+// ABRIR SOBRE
+
+function abrirCarta() {
+    document.getElementById("sobre")
+    .classList.toggle("abierto");
+
+    celebrar();
+}
+
+// VOLVER AL INICIO
+
+function irInicio() {
+    document.getElementById("inicio")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+// CONFETI Y CORAZONES
+
+function celebrar() {
+
+    const elementos = ["💗","💕","✨","🌸","🎉","💖","⭐","🎂"];
+
+    for(let i = 0; i < 70; i++) {
+
+        let particula = document.createElement("div");
+
+        particula.className = "particula";
+
+        particula.innerHTML =
+        elementos[Math.floor(Math.random()*elementos.length)];
+
+        particula.style.left = Math.random()*100 + "vw";
+
+        particula.style.fontSize =
+        (Math.random()*20+15) + "px";
+
+        particula.style.animationDuration =
+        (Math.random()*3+3) + "s";
+
+        document.body.appendChild(particula);
+
+        setTimeout(() => {
+            particula.remove();
+        },6000);
+    }
+}
+
+// LLUVIA SUAVE AUTOMÁTICA
+
+setInterval(() => {
+
+    let flor = document.createElement("div");
+
+    flor.className = "particula";
+    flor.innerHTML = "🌸";
+
+    flor.style.left = Math.random()*100 + "vw";
+    flor.style.opacity = "0.6";
+    flor.style.animationDuration = "8s";
+
+    document.body.appendChild(flor);
+
+    setTimeout(() => flor.remove(),8000);
+
+},1800);
+
+</script>
+
 </body>
 </html>
